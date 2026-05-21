@@ -1,11 +1,13 @@
 # Este archivo define la función parse() que implementa un parser recursivo 
 # descendente para analizar requisitos escritos en lenguaje natural, utilizando 
-# la gramática definida en gramatica.py y la clase Nodo definida en nodo.py. La 
-# función parse() toma un símbolo, una lista de tokens, una posición inicial y la 
-# gramática, y devuelve un nodo del árbol de derivación y la nueva posición después 
-# de analizar el símbolo. Si el análisis falla, devuelve None y la posición original
+# la gramática definida en Gramatica/gramatica.py y la clase Nodo definida en 
+# Nodo/nodo.py. La función parse() toma un símbolo, una lista de tokens, una 
+# posición inicial y la gramática, y devuelve un nodo del árbol de derivación 
+# y la nueva posición después de analizar el símbolo. Si el análisis falla, 
+# devuelve None y la posición original
+# parser/parser_descendente.py
 
-from nodo import Nodo
+from parser.nodo import Nodo
 
 def parse(simbolo, tokens, pos, gramatica):
 

@@ -1,5 +1,6 @@
 # Este archivo define una gramática para analizar requisitos escritos en 
 # lenguaje natural, utilizando un parser recursivo descendente.
+# Gramatica/gramatica.py
 
 gramatica = {
 
@@ -28,6 +29,7 @@ gramatica = {
         ["generar"],["consultar"],["cargar"],["descargar"],
         ["registrar"],["almacenar"],["validar"],["actualizar"],
         ["bloquear"],["enviar"],["completar"],["ocurrir"],
-        ["eliminar"]
+        ["eliminar"], ["visualizar"],["notificar"],["procesar"],
+        ["calcular"]
     ]
 }

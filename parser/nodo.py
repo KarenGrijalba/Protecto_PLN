@@ -3,6 +3,7 @@
 # lista de hijos. Esta clase se utiliza en el parser recursivo 
 # descendente para construir el árbol de derivación a medida 
 # que se analizan los requisitos escritos en lenguaje natural.
+# parser/nodo.py
 
 class Nodo:
 

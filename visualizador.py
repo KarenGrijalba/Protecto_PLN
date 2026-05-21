@@ -1,10 +1,11 @@
 # Este archivo define funciones para visualizar un árbol de derivación utilizando Matplotlib. 
 # La función dibujar_arbol() dibuja un nodo y sus hijos recursivamente, mientras que 
 # mostrar_arbol() configura la figura y llama a dibujar_arbol() para mostrar el árbol completo.
+# visualizador.py
 
 
 import matplotlib.pyplot as plt
-from nodo import Nodo
+from parser.nodo import Nodo
 
 # Función recursiva para dibujar un nodo y sus hijos
 def dibujar_arbol(nodo, ax, x, y, ancho):
