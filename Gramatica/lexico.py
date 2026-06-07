@@ -57,6 +57,11 @@ lexico = {
         "gen": "fem",
         "num": "plur"
     },
+    "su": {
+        "cat": "DET", 
+        "gen": "pos", 
+        "num": "sing"
+    },
 
     # SUSTANTIVOS
     
@@ -72,6 +77,13 @@ lexico = {
         "tipo": "actor",
         "gen": "masc",
         "num": "sing"
+    },
+
+    "usuarios": {
+        "cat": "N",
+        "tipo": "actor",
+        "gen": "masc",
+        "num": "plur"
     },
 
     "reportes": {
@@ -137,6 +149,13 @@ lexico = {
         "num": "sing"
     },
 
+    "compras": {
+        "cat": "N",
+        "tipo": "evento",
+        "gen": "fem",
+        "num": "plur"
+    },
+
     "solicitud": {
         "cat": "N",
         "tipo": "evento",
@@ -170,6 +189,48 @@ lexico = {
         "tipo": "dato",
         "gen": "fem",
         "num": "sing"
+    },
+    
+    "historial": {
+        "cat": "N",
+        "tipo": "documento",
+        "gen": "masc",
+        "num": "sing"
+    },
+
+    "registro": {
+        "cat": "N",
+        "tipo": "documento",
+        "gen": "masc",
+        "num": "sing"
+    },
+
+    "categoría": {
+        "cat": "N", 
+        "tipo": "dato", 
+        "gen": "fem", 
+        "num": "sing"
+    },
+
+    "cuenta": {
+        "cat": "N", 
+        "tipo": "actor", 
+        "gen": "fem", 
+        "num": "sing"
+    },
+
+    "perfil": {
+        "cat": "N", 
+        "tipo": "actor", 
+        "gen": "masc", 
+        "num": "sing"
+    },
+
+    "datos": {
+        "cat": "N", 
+        "tipo": "dato", 
+        "gen": "masc", 
+        "num": "plur"
     },
 
     # VERBOS
@@ -259,6 +320,16 @@ lexico = {
         "accion": "calcular"
     },
 
+    "buscar": {
+        "cat": "V", 
+        "accion": "buscar"
+    },
+        
+    "ocurra": {
+        "cat": "V", 
+        "accion": "ocurrir"
+    },
+
     # MODALIZADORES
    
     "debe": {
@@ -311,5 +382,39 @@ lexico = {
     
     "y": {
         "cat": "CONJ"
-    }
+    },
+
+     # ADJETIVOS
+
+    "mensuales": {
+        "cat": "ADJ",
+        "num": "plur"
+    },
+
+    "diarios": {
+        "cat": "ADJ",
+        "num": "plur"
+    },
+
+    "externos": {
+        "cat": "ADJ", 
+        "num": "plur"
+    },
+
 }
+
+def validar_lexico(tokens):
+
+    errores = []
+
+    for i, token in enumerate(tokens):
+
+        if token not in lexico:
+
+            errores.append({
+                "token": token,
+                "posicion": i,
+                "mensaje": f'La palabra "{token}" no está definida en el léxico.'
+            })
+
+    return errores

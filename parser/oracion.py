@@ -17,7 +17,7 @@ def parse_oracion(tokens, pos):
 
         vp, pos_vp = parse_vp(tokens, pos_np)
 
-        if vp:
+        if vp:  
 
             return {
                 "cat": "ORACION",

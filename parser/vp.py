@@ -1,12 +1,15 @@
-# Este archivo se encarga de analizar sintácticamente un sintagma 
-# verbal (VP) a partir de una lista de tokens y una posición inicial. 
-# El objetivo es construir un DAG que represente la estructura del VP, 
-# incluyendo el verbo y su objeto directo, y verificar que ambos elementos 
-# existan en el léxico y tengan las categorías gramaticales correctas.
+# Este archivo se encarga de analizar sintácticamente un sintagma
+# verbal (VP) a partir de una lista de tokens y una posición inicial.
+# El objetivo es construir un DAG que represente la estructura del VP,
+# incluyendo el verbo y su objeto directo.
+#
+# Gramática soportada:
+# VP → V OBJ
 
-# semantica/parse_vp.py
+# parser/vp.py
 
 from Gramatica.lexico import lexico
+from parser.obj import parse_obj
 
 
 def parse_vp(tokens, pos):
@@ -17,7 +20,7 @@ def parse_vp(tokens, pos):
 
     palabra_v = tokens[pos]
 
-    # Debe existir en el léxico
+    # El verbo debe existir en el léxico
     if palabra_v not in lexico:
         return None, pos
 
@@ -27,35 +30,21 @@ def parse_vp(tokens, pos):
     if rasgos_v["cat"] != "V":
         return None, pos
 
-    nueva_pos = pos + 1
+    # Parsear el objeto directo
+    obj, nueva_pos = parse_obj(tokens, pos + 1)
 
-    # Debe existir objeto
-    if nueva_pos >= len(tokens):
+    if obj is None:
         return None, pos
 
-    palabra_obj = tokens[nueva_pos]
-
-    # Debe existir en el léxico
-    if palabra_obj not in lexico:
-        return None, pos
-
-    rasgos_obj = lexico[palabra_obj]
-
-    if rasgos_obj["cat"] != "N":
-        return None, pos
-
+    # Construir el DAG del VP
     vp = {
 
         "cat": "VP",
-
         "accion": rasgos_v["accion"],
-
         "verbo": palabra_v,
+        "objeto": obj,
+        "texto": f"{palabra_v} {obj['texto']}"
 
-        "objeto": {
-            "texto": palabra_obj,
-            "tipo": rasgos_obj["tipo"]
-        }
     }
 
-    return vp, nueva_pos + 1
+    return vp, nueva_pos

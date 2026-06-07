@@ -1,51 +1,93 @@
 
+import re
+
+from Gramatica.lexico import validar_lexico
 from Gramatica.gramatica import gramatica
-from parser.parser_descendente import parse
+from parser.parser_multiderivacion import parse_todos
+from parser.requisito import parse_requisito
+from parser.dcg_parser import mostrar_resultado
 from visualizador import mostrar_arbol
 
-def probar_requisito(texto):
+# TOKENIZADOR (DFA simple)
 
-    print("\n" + "=" * 50)
-    print("Entrada:", texto)
+def tokenizar(texto):
+    texto = texto.lower()
+    texto = re.sub(r"[^\w\sáéíóúñ]", "", texto)
+    return texto.split()
 
-    tokens = texto.split()
+# MOSTRAR ÁRBOLES (AMBIGÜEDAD)
 
-    arbol, pos_final = parse(
-        "R",
-        tokens,
-        0,
-        gramatica
-    )
+def mostrar_arboles(arboles):
 
-    if arbol and pos_final == len(tokens):
+    print("\nAMBIGÜEDAD DETECTADA")
+    print(f"Se encontraron {len(arboles)} interpretaciones válidas:\n")
 
-        print("Resultado: VÁLIDA")
-
+    for i, arbol in enumerate(arboles, start=1):
+        print(f"\nÁRBOL {i}")
         mostrar_arbol(arbol)
 
-    else:
-        print("Resultado: INVÁLIDA")
+# PIPELINE PRINCIPAL
 
-# Pruebas de requisitos
-#print("Iniciando pruebas...")
+def procesar(texto):
 
-# Valida
-#probar_requisito("el sistema debe cargar archivos")
-#probar_requisito("el usuario puede consultar reportes")
-#probar_requisito("sistema debe generar reportes")
+    print("\n" + "=" * 60)
+    print("INPUT:", texto)
+    print("=" * 60)
 
-# Inválida
-#probar_requisito("cargar archivos sistema debe")
+    # 1. TOKENIZACIÓN
+    tokens = tokenizar(texto)
 
-print("Iniciando pruebas DCG")
-from parser.dcg_parser import analizar
-from parser.dcg_parser import mostrar_resultado
+    print("TOKENS:", tokens)
 
-texto = "el sistema debe generar reportes si ocurrir error"
+    # 2. VALIDACIÓN LÉXICA
+    errores = validar_lexico(tokens)
 
-resultado = analizar(texto)
+    if errores:
 
-mostrar_resultado(resultado)
+        print("\nERROR LÉXICO")
 
-#probar_requisito(texto)
+        for e in errores:
+
+            print(f"- Palabra: '{e['token']}'")
+            print(f"  Posición: {e['posicion']}")
+            print(f"  Problema: no está definida en el léxico\n")
+
+        print("El requisito no puede ser analizado sintácticamente.\n")
+        return
+        
+
+    # 3. MULTIDERIVACIÓN (detección de ambigüedad)
+    arboles = parse_todos(tokens, gramatica, "R")
+
+    if len(arboles) == 0:
+
+        print("\nESTRUCTURA: inválida")
+        print("No se pudo generar ninguna derivación válida")
+        return
+
+    if len(arboles) > 1:
+
+        mostrar_arboles(arboles)
+        return
+
+    # 4. DCG (solo si NO hay ambigüedad)
+    resultado = parse_requisito(tokens)
+
+    # 5. SALIDA FINAL
+    mostrar_resultado(resultado)
+
+# MAIN LOOP
+
+if __name__ == "__main__":
+
+    print("\nVALIDADOR ESTRUCTURAL DE REQUISITOS")
+
+    while True:
+
+        texto = input("\nIngrese requisito (o 'salir'): ")
+
+        if texto.lower() in ["salir", "exit", "quit"]:
+            break
+
+        procesar(texto)
 

@@ -5,24 +5,25 @@
 gramatica = {
 
     "R": [["NP", "MOD", "VP"],["NP", "MOD", "VP", "CP"]],
-    "NP": [["DET", "N"],["N"]],
+    "NP": [["DET", "N"],["N"],["DET", "N", "ADJ"], ["N", "ADJ"]], 
     "VP": [["V", "OBJ"]],
-    "OBJ": [["N"],["N", "N"],["N", "PP"],["OBJ", "CONJ", "OBJ"]],
+    "OBJ": [["NP"], ["NP", "PP"], ["NP", "PP", "ADJ"]],
     "PP": [["PREP", "NP"]],
     "CP": [["COND", "ORACION"]],
     "ORACION": [["VP"],["NP", "VP"]],
-    "DET": [["el"],["la"],["los"],["las"],["un"],["una"],["unos"],["unas"]],
-    "MOD": [["debe"],["puede"],["debe_permitir"]],
-    "CONJ": [["y"]],
+    "DET": [["el"],["la"],["los"],["las"],["un"],["una"],["unos"],["unas"], ["su"]],
+    "MOD": [["debe"],["puede"]],
     "COND": [["si"],["cuando"]],
 
     "PREP": [["de"],["por"],["en"],["con"],["para"]],
 
     "N": [
-        ["sistema"],["usuario"],["reportes"],["estadísticas"],
+        ["sistema"],["usuario"], ["usuarios"],["reportes"],["estadísticas"],
         ["archivos"],["ventas"],["clientes"],["productos"],
-        ["inventario"],["error"],["compra"],["solicitud"],
-        ["stock"],["alerta"],["factura"],["fecha"]
+        ["inventario"],["error"],["compra"],["compras"],["solicitud"],
+        ["stock"],["alerta"],["factura"],["fecha"], ["historial"], 
+        ["registro"], ["categoría"], ["cuenta"], ["perfil"],
+        ["datos"]
     ],
 
     "V": [
@@ -30,6 +31,10 @@ gramatica = {
         ["registrar"],["almacenar"],["validar"],["actualizar"],
         ["bloquear"],["enviar"],["completar"],["ocurrir"],
         ["eliminar"], ["visualizar"],["notificar"],["procesar"],
-        ["calcular"]
+        ["calcular"], ["buscar"], ["ocurra"], 
+    ],
+
+    "ADJ": [
+        ["mensuales"],["diarios"], ["externos"]
     ]
 }

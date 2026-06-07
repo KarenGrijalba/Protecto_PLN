@@ -6,37 +6,27 @@
 from parser.requisito import parse_requisito
 
 
-def analizar(texto):
+def analizar(tokens):
+    
+    return parse_requisito(tokens)
 
-    tokens = texto.lower().split()
 
-    return parse_requisito(tokens) # devuelve un diccionario con la estructura del requisito o None si no es válido
-
-# Función para mostrar el resultado de forma legible
 def mostrar_resultado(resultado):
 
     if resultado is None:
-
         print("ESTRUCTURA: inválida")
         return
 
     print("ESTRUCTURA: válida")
 
-    sujeto = resultado["sujeto"]["texto"]
+    print(f"SUJETO: {resultado['sujeto']['texto']}")
+    print(f"MODALIDAD: {resultado['modalizador']['texto']}")
+    print(f"ACCION: {resultado['predicado']['accion']}")
 
-    modalidad = resultado["modalizador"]["texto"]
+    # objeto seguro
+    if "objeto" in resultado["predicado"]:
+        print(f"OBJETO: {resultado['predicado']['objeto']['texto']}")
 
-    accion = resultado["predicado"]["accion"]
-
-    objeto = resultado["predicado"]["objeto"]["texto"]
-
-    print(f"SUJETO: {sujeto}")
-    print(f"MODALIDAD: {modalidad}")
-    print(f"ACCION: {accion}")
-    print(f"OBJETO: {objeto}")
-
+    # condición
     if "condicion" in resultado:
-
-        condicion = resultado["condicion"]["texto"]
-
-        print(f"CONDICION: {condicion}")
+        print(f"CONDICION: {resultado['condicion']['texto']}")

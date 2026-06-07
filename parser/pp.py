@@ -31,8 +31,9 @@ def parse_pp(tokens, pos):
     # Construir el DAG para la frase preposicional
     pp = {
         "cat": "PP",
-        "preposicion": prep,
-        "np": np
+        "preposicion": palabra,
+        "np": np,
+        "texto": f"{palabra} {np['texto']}"
     }
 
     return pp, pos
